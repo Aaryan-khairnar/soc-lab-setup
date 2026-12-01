@@ -15,7 +15,9 @@ soc-lab/
 ├── scripts/
 │   ├── 01-start-elastic-stack.sh
 │   ├── 02-setup-fleet.sh
-│   └── 03-health-check.sh
+│   ├── 03-health-check.sh
+│   ├── 04-stop-elastic-stack.sh
+│   └── 05-remove-elastic-stack.sh
 │
 ├── fleet/
 │   └── certificates/
