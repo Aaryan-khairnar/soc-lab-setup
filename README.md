@@ -64,11 +64,32 @@ docker ❯ nano .env
 
 docker ❯ ls -la
 
--rw-rw-r-- 1 userver userver 1170 Nov 20 23:25 docker-compose.yml
--rw------- 1 userver userver  276 Nov 20 23:37 .env
+drwxrwxr-x 2 userver userver 4096 Dec  1 13:27 .
+drwxrwxr-x 6 userver userver 4096 Dec  1 13:24 ..
+-rw-rw-r-- 1 userver userver 1269 Dec  1 13:24 docker-compose.yml
+-rw------- 1 userver userver  364 Dec  1 12:55 .env
+-rw-rw-r-- 1 userver userver  369 Dec  1 13:27 .env.example
+docker ❯ 
 ```
 
-- Edit the env file as needed
+- Generate a persistent 32-byte key (64 hexadecimal characters)
+
+```
+docker ❯ openssl rand -hex 32
+577a9b79[redacted]8bfb4094cb
+```
+
+Copy the key and add it to docker/.env
+
+```
+KIBANA_ENCRYPTION_KEY=replace_with_a_strong_encryption_key
+```
+
+Replace the encryption key
+
+```
+KIBANA_ENCRYPTION_KEY=577a9b79[redacted]8bfb4094cb
+```
 
 ---
 
