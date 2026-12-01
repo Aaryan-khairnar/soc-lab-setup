@@ -172,3 +172,21 @@ At http://[server-ip]:5601 Kibana greets us.
 
 ![alt text](screenshots/image3.png)
 
+---
+
+### Add fleet server
+
+![alt text](screenshots/image4.png)
+
+![alt text](screenshots/image5.png)
+
+Instead of running this command, go to env and add the policy id described and token value
+
+![alt text](screenshots/image6.png)
+
+```
+docker ❯ grep -q '^FLEET_SERVER_SERVICE_TOKEN=.' .env && echo "Service token configured"
+Service token configured
+docker ❯ grep -q '^FLEET_SERVER_POLICY_ID=.' .env && echo "Policy ID configured"
+Policy ID configured
+```
