@@ -23,7 +23,7 @@ fi
 
 echo "[+] Checking existing Elastic Stack containers..."
 
-for container in elasticsearch kibana; do
+for container in elasticsearch kibana fleet-server; do
     if docker container inspect "$container" >/dev/null 2>&1; then
         echo "[+] Found existing container: $container"
     else
@@ -51,6 +51,23 @@ for attempt in $(seq 1 60); do
 done
 
 echo
+echo "[+] Checking Fleet Server..."
+
+FLEET_URL="https://100.90.48.99:8220/api/status"
+FLEET_READY=false
+
+for attempt in $(seq 1 30); do
+    FLEET_STATUS="$(curl -ksS "$FLEET_URL" 2>/dev/null || true)"
+
+    if [[ "$FLEET_STATUS" == *'"status":"HEALTHY"'* ]]; then
+        FLEET_READY=true
+        break
+    fi
+
+    sleep 5
+done
+
+echo
 echo "[+] Container status:"
 docker compose ps
 
@@ -64,7 +81,7 @@ echo "[+] Checking for errors..."
 
 if printf '%s\n' "$LOGS" |
     grep -Ei '"log.level"[[:space:]]*:[[:space:]]*"(ERROR|FATAL)"|(^|[[:space:]])(ERROR|FATAL)([[:space:]:]|$)'; then
-    echo "ERROR: Error messages found in recent logs."
+    echo "WARNING: Error messages found in recent logs."
 else
     echo "[+] No ERROR or FATAL messages found."
 fi
@@ -72,11 +89,20 @@ fi
 echo
 
 if [[ "$KIBANA_READY" == true ]]; then
-    echo "[+] Kibana is reachable: $KIBANA_URL"
+    echo "[+] Kibana is HEALTHY: $KIBANA_URL"
 else
     echo "ERROR: Kibana did not become reachable within 5 minutes."
     exit 1
 fi
 
+if [[ "$FLEET_READY" == true ]]; then
+    echo "[+] Fleet Server is HEALTHY:"
+    echo "$FLEET_STATUS"
+else
+    echo "ERROR: Fleet Server did not become healthy within 2.5 minutes."
+    exit 1
+fi
+
 echo
-echo "[+] Elastic Stack is running. Access Kibana at: http://[your-ip]:5601"
+echo "[+] Elastic Stack is running."
+echo "[+] Access Kibana at: http://100.90.48.99:5601"
