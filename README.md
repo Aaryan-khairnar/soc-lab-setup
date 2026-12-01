@@ -1,6 +1,5 @@
 # soc-lab-setup
-SOC lab setup, includes whole process of setting up Elasticsearch + Elastic Agent + Kibana on a Windows 11 Virtual Machine
-
+SOC lab setup, includes whole process of setting up Elasticsearch+Kibana and installing elastic agent on different Virtual machines
 ---
 
 ```
