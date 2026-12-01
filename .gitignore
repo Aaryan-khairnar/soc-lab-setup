@@ -14,3 +14,5 @@ docker/.env
 
 # Temporary files
 *.tmp
+
+rough.md

@@ -168,13 +168,7 @@ Password for the [kibana_system] user successfully reset.
 ### Kibana is now running
 
 At http://[server-ip]:5601 Kibana greets us.
-- Logged in using the elastic superuser
+- Logged in using the elastic superuser, that is username as `elastic` and elastic_password from my env
 
-![Got kibana](screenshots/image3.png)
+![alt text](screenshots/image3.png)
 
-- Once I login I add the following integrations
-  
-  1. System
-  2. Windows
-  3. Custom Windows Event Logs / Sysmon
-  4. Elastic Defend
