@@ -1,0 +1,16 @@
+# Environment secrets
+.env
+docker/.env
+
+# Certificates and private keys
+*.key
+*.p12
+*.pfx
+*.pem
+*.crt
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
