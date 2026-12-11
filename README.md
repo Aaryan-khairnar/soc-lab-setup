@@ -1,6 +1,14 @@
 # soc-lab-setup
 SOC lab setup, includes whole process of setting up Elasticsearch+Kibana and installing elastic agent on different Virtual machines
 
+| Command | Purpose |
+|---|---|
+| `docker compose up -d` | Creates (if needed) and starts containers. |
+| `docker compose start` | Starts existing stopped containers. |
+| `docker compose stop` | Stops running containers without removing them. |
+| `docker compose down` | Stops and removes containers and network. |
+| `docker compose restart` | Restarts existing containers. |
+
 ---
 
 ```
